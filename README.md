@@ -50,8 +50,10 @@ func main() {
 	b.PatchGlobal(cmp.Config{
 		Sources: []string{"around", "buffer", "dictionary"},
 		SourceOptions: map[string]cmp.SourceOption{
-			// Only after four letters.
-			"dictionary": {MinAutoCompleteLength: new(4)},
+			// Only after four letters. The source puts the words in the
+			// case of what is typed, so ignore case in matching: with
+			// smartcase, PLan does not match PLANET.
+			"dictionary": {MinAutoCompleteLength: new(4), IgnoreCase: new(true)},
 		},
 	})
 	b.Main()

@@ -37,8 +37,10 @@ func main() {
 	b.PatchGlobal(cmp.Config{
 		Sources: []string{"around", "buffer", "dictionary"},
 		SourceOptions: map[string]cmp.SourceOption{
-			// 4 文字打ってから出す。
-			"dictionary": {MinAutoCompleteLength: new(4)},
+			// 4 文字打ってから出す。大文字と小文字はソースが打った語に合わせ
+			// るので、一致を見るときは区別しない。区別すると (smartcase)、
+			// PLan は PLANET と一致しない。
+			"dictionary": {MinAutoCompleteLength: new(4), IgnoreCase: new(true)},
 		},
 	})
 	b.Main()
